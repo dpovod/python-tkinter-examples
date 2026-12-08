@@ -1,0 +1,56 @@
+{%- comment -%}
+  Нумерований список практичних робіт одного класу + «Поради до виконання».
+  Дані: _data/practicals.yml і _data/practical_tips.yml. Usage:
+  {% include practicals-grade.html grade=9 %}
+{%- endcomment -%}
+{%- assign items = site.data.practicals | where: "grade", include.grade | sort: "number" -%}
+{%- if items.size > 0 -%}
+<ol class="practical-list">
+  {%- for p in items -%}
+  <li>
+    {%- if p.url and p.url != "TODO" -%}
+    <a class="practical-row" href="{{ p.url | relative_url }}" target="_blank" rel="noopener">
+    {%- else -%}
+    <div class="practical-row practical-row--pending">
+    {%- endif -%}
+      <span class="practical-row__num" aria-hidden="true"><span>ПР</span>{{ p.number }}</span>
+      <span class="practical-row__text">
+        <span class="practical-row__title"><span class="visually-hidden">Практична робота №{{ p.number }}. </span>{{ p.title }}{% if p.url and p.url != "TODO" %}<span class="visually-hidden"> (PDF, відкриється в новій вкладці)</span>{% endif %}</span>
+        {%- if p.note %}<span class="practical-row__note">{{ p.note }}</span>{% endif %}
+      </span>
+      {%- if p.url and p.url != "TODO" %}<span class="practical-row__icon">{% include icon.html name="file-download" dim=20 %}</span>{% endif %}
+    {%- if p.url and p.url != "TODO" -%}
+    </a>
+    {%- else -%}
+    </div>
+    {%- endif -%}
+  </li>
+  {%- endfor -%}
+</ol>
+
+{%- assign tip_ids = "" | split: "" -%}
+{%- for p in items -%}
+  {%- for t in p.tips -%}
+    {%- unless tip_ids contains t -%}{%- assign tip_ids = tip_ids | push: t -%}{%- endunless -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if tip_ids.size > 0 -%}
+<div class="practical-tips">
+  <h3 class="practical-tips__heading">Поради до виконання</h3>
+  {%- for tid in tip_ids -%}
+    {%- assign tip = site.data.practical_tips | where: "id", tid | first -%}
+    {%- if tip -%}
+    {%- assign nums = "" | split: "" -%}
+    {%- for p in items -%}
+      {%- if p.tips contains tid -%}{%- assign nums = nums | push: p.number -%}{%- endif -%}
+    {%- endfor -%}
+    <div class="practical-tip">
+      <p class="practical-tip__scope">Для ПР №&nbsp;{% include grade-range.html grades=nums bare=true %}</p>
+      <h4 class="practical-tip__title">{{ tip.title }}</h4>
+      {{ tip.text | markdownify }}
+    </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+{%- endif -%}
+{%- endif -%}

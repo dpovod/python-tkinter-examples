@@ -1352,3 +1352,178 @@ details.solution[open] summary {
 .self-check__item details p {
   margin-bottom: 0;
 }
+
+/* ============ Практичні роботи (/practical/ і сторінки класів) ============ */
+
+.practical-jump {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.practical-jump__chip {
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--row-hover);
+  color: var(--text-2);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.practical-jump__chip:hover {
+  background: var(--text);
+  color: var(--hero);
+}
+
+.practical-group {
+  scroll-margin-top: 16px;
+}
+
+.practical-group__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.practical-group__header h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.practical-group__link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.practical-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.practical-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-row);
+  background: var(--row);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.practical-row:hover {
+  background: var(--row-hover);
+}
+
+.practical-row--pending {
+  color: var(--muted);
+}
+
+.practical-row__num {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--code-inline-bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.practical-row__num span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.practical-row--pending .practical-row__num {
+  background: transparent;
+  border: 2px dashed var(--dashed);
+  color: var(--muted);
+}
+
+.practical-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.practical-row__title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.practical-row__note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.practical-row__icon {
+  color: #1D7FBF;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.practical-tips {
+  border-top: 2px solid var(--row-hover);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.practical-tips__heading {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.practical-tip {
+  background: #FFF8E6;
+  border-radius: var(--radius-row);
+  padding: 14px 18px;
+}
+
+.practical-tip__scope {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--level-extra-fg);
+  margin: 0 0 2px;
+}
+
+.card .practical-tip__scope {
+  font-size: 12px;
+  color: var(--level-extra-fg);
+}
+
+.practical-tip__title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.practical-tip p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}

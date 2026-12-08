@@ -2,7 +2,7 @@
 layout: default
 title: "Практичні роботи"
 permalink: /practical/
-description: "Практичні роботи з інформатики за класами."
+description: "Практичні роботи з інформатики за класами, у тому порядку, у якому їх виконують на уроках. Кожна робота — PDF, який відкривається в новій вкладці."
 ---
 <article>
   {% include breadcrumbs.html %}
@@ -14,17 +14,25 @@ description: "Практичні роботи з інформатики за к�
     </div>
   </div>
 
+  {%- assign grades_with_items = "" | split: "" -%}
   {%- for n in (6..11) -%}
     {%- assign items = site.data.practicals | where: "grade", n -%}
-    {%- if items.size > 0 -%}
-    <section class="card resources-group" id="grade-{{ n }}">
-      <h2>{{ n }} клас</h2>
-      <div class="resource-grid">
-        {%- for p in items -%}
-          {%- include resource-card.html resource=p -%}
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endif -%}
+    {%- if items.size > 0 -%}{%- assign grades_with_items = grades_with_items | push: n -%}{%- endif -%}
+  {%- endfor -%}
+
+  <nav class="practical-jump" aria-label="Класи">
+    {%- for n in grades_with_items -%}
+    <a class="practical-jump__chip" href="#grade-{{ n }}">{{ n }} клас</a>
+    {%- endfor -%}
+  </nav>
+
+  {%- for n in grades_with_items -%}
+  <section class="card practical-group" id="grade-{{ n }}" aria-labelledby="grade-{{ n }}-heading">
+    <div class="practical-group__header">
+      <h2 id="grade-{{ n }}-heading">{{ n }} клас</h2>
+      <a class="practical-group__link" href="{{ '/classes/' | append: n | append: '/' | relative_url }}">Сторінка класу</a>
+    </div>
+    {%- include practicals-grade.html grade=n -%}
+  </section>
   {%- endfor -%}
 </article>

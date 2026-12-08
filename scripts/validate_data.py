@@ -106,6 +106,32 @@ def main():
                         f"{fname}: група «{group.get('title')}» посилається на неіснуючий ресурс '{rid}'"
                     )
 
+    # --- practicals.yml: унікальні id і номери в межах класу, файли існують, поради існують ---
+    practicals = load_yaml(DATA / "practicals.yml") or []
+    tips_path = DATA / "practical_tips.yml"
+    tip_ids = {t["id"] for t in (load_yaml(tips_path) or [])} if tips_path.exists() else set()
+    seen = set()
+    numbers = set()
+    for p in practicals:
+        pid = p["id"]
+        if pid in seen:
+            errors.append(f"practicals.yml: дублікат id '{pid}'")
+        seen.add(pid)
+        key = (p.get("grade"), p.get("number"))
+        if p.get("number") is None:
+            errors.append(f"practicals.yml: '{pid}' не має number")
+        elif key in numbers:
+            errors.append(f"practicals.yml: номер {key[1]} повторюється в {key[0]} класі ('{pid}')")
+        numbers.add(key)
+        url = p.get("url")
+        if url == "TODO":
+            todos.append(f"practicals.yml: '{pid}' ({p.get('title')}) — url: TODO")
+        elif not (DOCS / str(url).lstrip("/")).exists():
+            errors.append(f"practicals.yml: '{pid}' посилається на неіснуючий файл {url}")
+        for tid in p.get("tips", []) or []:
+            if tid not in tip_ids:
+                errors.append(f"practicals.yml: '{pid}' має невідому пораду '{tid}'")
+
     # --- записи з url: TODO ---
     for r in resources:
         if r.get("url") == "TODO":
