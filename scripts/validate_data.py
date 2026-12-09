@@ -128,6 +128,9 @@ def main():
             todos.append(f"practicals.yml: '{pid}' ({p.get('title')}) — url: TODO")
         elif not (DOCS / str(url).lstrip("/")).exists():
             errors.append(f"practicals.yml: '{pid}' посилається на неіснуючий файл {url}")
+        docx = p.get("docx")
+        if docx and not (DOCS / str(docx).lstrip("/")).exists():
+            errors.append(f"practicals.yml: '{pid}' посилається на неіснуючий docx {docx}")
         for tid in p.get("tips", []) or []:
             if tid not in tip_ids:
                 errors.append(f"practicals.yml: '{pid}' має невідому пораду '{tid}'")

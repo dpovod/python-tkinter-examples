@@ -8,6 +8,7 @@
 #   grade   — клас (число);
 #   type    — file (PDF відкривається в новій вкладці);
 #   url     — шлях від кореня сайту; TODO — файл ще не додано (рядок без посилання);
+#   docx    — необов'язково: Word-версія (для робіт, де таблицю копіюють в Excel);
 #   note    — підпис під назвою;
 #   tips    — id порад із _data/practical_tips.yml.
 
@@ -83,6 +84,7 @@
   grade: 10
   type: file
   url: /files/practical-10-data-series.pdf
+  docx: /files/practical-10-data-series.docx
   note: "PDF, 2 с."
   tips: [google-sheets]
 

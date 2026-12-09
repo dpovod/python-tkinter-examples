@@ -1,5 +1,6 @@
 {%- comment -%}
   Нумерований список практичних робіт одного класу + «Поради до виконання».
+  Якщо в записі є docx — поруч із PDF з'являється кнопка «Word».
   Дані: _data/practicals.yml і _data/practical_tips.yml. Usage:
   {% include practicals-grade.html grade=9 %}
 {%- endcomment -%}
@@ -7,7 +8,7 @@
 {%- if items.size > 0 -%}
 <ol class="practical-list">
   {%- for p in items -%}
-  <li>
+  <li class="practical-item">
     {%- if p.url and p.url != "TODO" -%}
     <a class="practical-row" href="{{ p.url | relative_url }}" target="_blank" rel="noopener">
     {%- else -%}
@@ -23,6 +24,13 @@
     </a>
     {%- else -%}
     </div>
+    {%- endif -%}
+    {%- if p.docx -%}
+    <a class="practical-docx" href="{{ p.docx | relative_url }}" download>
+      {%- include icon.html name="file-download" dim=18 -%}
+      <span aria-hidden="true">Word</span>
+      <span class="visually-hidden">Практична робота №{{ p.number }} у форматі Word (DOCX), щоб скопіювати таблицю</span>
+    </a>
     {%- endif -%}
   </li>
   {%- endfor -%}
