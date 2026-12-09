@@ -79,11 +79,12 @@
 # ---------- 10 клас ----------
 - id: practical-10-data-series
   number: 1
-  title: "Ряди та тренди даних. Візуалізація"   # TODO: уточнити повну назву
+  title: "Візуалізація ряду даних і лінії тренду"
   grade: 10
   type: file
-  url: TODO   # документа немає серед Claude Docs; додати PDF
-  note: "Файл готується"
+  url: /files/practical-10-data-series.pdf
+  note: "PDF, 2 с."
+  tips: [google-sheets]
 
 - id: practical-10-infographics
   number: 2
