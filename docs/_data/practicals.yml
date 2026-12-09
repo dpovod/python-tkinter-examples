@@ -125,6 +125,14 @@
   url: /files/practical-10-create-tables.pdf
   note: "PDF, 6 с."
 
+- id: practical-10-data-entry
+  number: 7
+  title: "Введення і редагування даних різних типів"
+  grade: 10
+  type: file
+  url: /files/practical-10-data-entry.pdf
+  note: "PDF, 4 с."
+
 # ---------- 11 клас ----------
 - id: practical-11-io
   number: 1
