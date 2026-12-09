@@ -1,6 +1,6 @@
 {%- comment -%}
   Картка набору «Векторна графіка»: зразок (растр), назва, складність,
-  й необов'язкова підказка.
+  й необов'язкова підказка (фігури, прийоми, а для складніших карток — сховані кроки steps).
   {% include vector-card.html card=card track=track.id n=forloop.index %}
   Дані — _data/vector.yml (tracks[].cards[]). Зразок лежить у
   assets/img/vector/<track>/<card.id>.png (збирається з design/vector/ скриптом
@@ -27,6 +27,7 @@
   {%- endif %}
   <details class="vcard__hint">
     <summary>Підказка, як намалювати</summary>
+    <div class="vcard__panel">
     <dl class="vcard__facts">
       <div>
         <dt>З яких фігур</dt>
@@ -48,5 +49,16 @@
       </div>
       {%- endif %}
     </dl>
+    {%- if vc.steps %}
+    <details class="vcard__steps">
+      <summary>Показати кроки</summary>
+      <ol>
+        {%- for s in vc.steps %}
+        <li>{{ s }}</li>
+        {%- endfor %}
+      </ol>
+    </details>
+    {%- endif %}
+    </div>
   </details>
 </div>

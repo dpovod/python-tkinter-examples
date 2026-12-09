@@ -54,13 +54,13 @@ description: "З яких кадрів складається анімація, 
     <li>Скопіюй його (<a href="{{ '/vector/inkscape.html' | relative_url }}#duplicate-group">Дублювання й групування</a>) і поклади копію поруч.</li>
     <li>У копії зміни очі за допомогою <a href="{{ '/vector/inkscape.html' | relative_url }}#nodes">вузлів</a> або розтягни їх по висоті. Це кадр 2.</li>
     <li>Зроби так само кадр 3, а потім скопіюй кадри 2 і 1 для кадрів 4 і 5.</li>
-    <li>Вирівняй кадри в один ряд (<a href="{{ '/vector/inkscape.html' | relative_url }}#align-grid">Вирівнювання, сітка й прив'язка</a>) і збережи роботу.</li>
+    <li>Вирівняй кадри в один ряд (<a href="{{ '/vector/inkscape.html' | relative_url }}#align-grid">Вирівнювання, сітка й прив'язка</a>).</li>
   </ol>
 </section>
 
 <section class="card vhub-section" aria-labelledby="vanim-ideas">
   <h2 id="vanim-ideas">Ідеї для твоїх малюнків</h2>
-  <p>Обери малюнок з одного з наборів і подумай, що в ньому можна змінювати від кадру до кадру.</p>
+  <p>Оживити можна будь-який малюнок — свій або з наборів. Якщо не знаєш, з чого почати, ось ідеї.</p>
   {%- for track in site.data.vector.tracks %}
   <h3>{{ track.title }}</h3>
   <ul class="vanim-ideas">
@@ -69,5 +69,4 @@ description: "З яких кадрів складається анімація, 
     {%- endif %}{% endfor %}
   </ul>
   {%- endfor %}
-  <p class="callout">Збережи свій малюнок — він знадобиться на уроках анімації.</p>
 </section>

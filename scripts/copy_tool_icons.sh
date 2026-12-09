@@ -22,7 +22,10 @@ for name in \
   path-difference \
   path-intersection \
   object-group \
-  object-ungroup
+  object-ungroup \
+  draw-path \
+  object-rotate-right \
+  object-flip-horizontal
 do
   cp "$INKSCAPE_ICONS/$name-symbolic.svg" "$DST/$name.svg"
 done
