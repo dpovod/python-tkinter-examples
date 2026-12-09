@@ -1,0 +1,27 @@
+# Поради до виконання практичних робіт (з вказівок і оголошень у Google Classroom).
+# На сторінках практичних кожна порада показується один раз на клас
+# з переліком робіт, до яких вона стосується (поле tips у practicals.yml).
+# Поля: id, title, text (Markdown).
+
+- id: google-sheets
+  title: "Google Таблиці на телефоні"
+  text: >-
+    На смартфоні можна працювати в додатку Google Таблиці:
+    [Android](https://play.google.com/store/apps/details?id=com.google.android.apps.docs.editors.sheets&hl=uk),
+    [iOS](https://apps.apple.com/ua/app/google-sheets/id842849113?l=uk).
+
+- id: onlinegdb
+  title: "Python на телефоні: OnlineGDB"
+  text: >-
+    Якщо немає змоги працювати за комп'ютером, програми можна писати на телефоні чи планшеті в безкоштовному додатку OnlineGDB:
+    [iPhone / iPad](https://apps.apple.com/ua/app/onlinegdb/id6760252247?l=uk),
+    [Android](https://play.google.com/store/apps/details?id=com.onlinegdb.app).
+    Оберіть мову Python, напишіть код і натисніть «Run». Перевірте результат у вікні виводу,
+    потім скопіюйте код (або зробіть скриншот коду й результату) і прикріпіть до завдання.
+
+- id: turtle
+  title: "Програми з turtle: онлайн-компілятор"
+  text: >-
+    Графіка turtle в OnlineGDB не запускається. Відкрийте в браузері
+    [onecompiler.com/turtle](https://onecompiler.com/turtle) (або інший компілятор
+    із підтримкою turtle), вставте код і натисніть «Run».

@@ -2,6 +2,7 @@
   Форматує список класів у короткий діапазон: [7,8,9] → «7–9 кл.»,
   [9,11] → «9, 11 кл.», [8] → «8 кл.». Usage:
   {% include grade-range.html grades=lesson.grades %}
+  З bare=true — без « кл.» (для номерів практичних: [2,3,4] → «2–4»).
 {%- endcomment -%}
 {%- assign sorted = include.grades | sort -%}
 {%- assign result = "" -%}
@@ -32,4 +33,4 @@
     {%- assign result = result | append: run_start | append: "–" | append: run_end -%}
   {%- endif -%}
 {%- endif -%}
-{{- result }} кл.
+{{- result }}{% unless include.bare %} кл.{% endunless %}

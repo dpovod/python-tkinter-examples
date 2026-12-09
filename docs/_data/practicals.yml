@@ -1,8 +1,218 @@
-# Практичні роботи (PDF). Порядок у файлі = порядок на сторінці /practical/ у межах класу.
-# Поля: id, title, grade (число), url (шлях від кореня сайту), note.
+# Практичні роботи: PDF, експортовані з Claude Docs; роботи, де таблицю
+# копіюють в Excel, — у форматі Word (.docx), щоб таблиця вставлялася коректно.
+# Порядок і номери — як їх видавали учням у Google Classroom; паралелі одного
+# класу виконують ті самі роботи.
+# Поля:
+#   id      — унікальний ідентифікатор;
+#   number  — номер практичної в межах класу (ПР №N);
+#   title   — назва без «Практична робота» і без класу;
+#   grade   — клас (число);
+#   type    — file (PDF відкривається в новій вкладці, .docx завантажується);
+#   url     — шлях від кореня сайту; TODO — файл ще не додано (рядок без посилання);
+#   note    — підпис під назвою;
+#   tips    — id порад із _data/practical_tips.yml.
+
+# ---------- 8 клас ----------
+- id: practical-8-excel-functions
+  number: 1
+  title: "Електронні таблиці: математичні, статистичні та фінансові функції"
+  grade: 8
+  type: file
+  url: /files/practical-8-excel-functions.docx
+  note: "Word (.docx)"
+  tips: [google-sheets]
+
+- id: practical-8-excel-logical
+  number: 2
+  title: "Опрацювання табличних даних з використанням логічних функцій"
+  grade: 8
+  type: file
+  url: /files/practical-8-excel-logical.docx
+  note: "Word (.docx)"
+  tips: [google-sheets]
+
+# ---------- 9 клас ----------
+- id: practical-9-excel-functions
+  number: 1
+  title: "Електронні таблиці: математичні, статистичні та логічні функції"
+  grade: 9
+  type: file
+  url: /files/practical-9-excel-functions.docx
+  note: "Word (.docx)"
+  tips: [google-sheets]
+
+- id: practical-9-python-linear
+  number: 2
+  title: "Python: лінійні алгоритми"
+  grade: 9
+  type: file
+  url: /files/practical-9-python-linear.pdf
+  note: "PDF, 5 с."
+  tips: [onlinegdb]
+
+- id: practical-9-python-branching
+  number: 3
+  title: "Python: розгалуження"
+  grade: 9
+  type: file
+  url: /files/practical-9-python-branching.pdf
+  note: "PDF, 6 с."
+  tips: [onlinegdb]
+
+- id: practical-9-python-loops
+  number: 4
+  title: "Python: циклічні алгоритми"
+  grade: 9
+  type: file
+  url: /files/practical-9-python-loops.pdf
+  note: "PDF, 5 с."
+  tips: [onlinegdb]
+
+- id: practical-9-python-lists
+  number: 5
+  title: "Python: списки — створення, дії, введення й виведення"
+  grade: 9
+  type: file
+  url: /files/practical-9-python-lists.pdf
+  note: "PDF, 6 с."
+  tips: [onlinegdb]
+
+# ---------- 10 клас ----------
+- id: practical-10-data-series
+  number: 1
+  title: "Візуалізація ряду даних і лінії тренду"
+  grade: 10
+  type: file
+  url: /files/practical-10-data-series.docx
+  note: "Word (.docx)"
+  tips: [google-sheets]
+
+- id: practical-10-infographics
+  number: 2
+  title: "Інфографіка"
+  grade: 10
+  type: file
+  url: /files/practical-10-infographics.pdf
+  note: "PDF, 5 с."
+
+- id: practical-10-databases
+  number: 3
+  title: "Бази даних і СКБД"
+  grade: 10
+  type: file
+  url: /files/practical-10-databases.pdf
+  note: "PDF, 5 с."
+
+- id: practical-10-relational-db
+  number: 4
+  title: "Реляційні бази даних, їхні об'єкти"
+  grade: 10
+  type: file
+  url: /files/practical-10-relational-db.pdf
+  note: "PDF, 6 с."
+
+- id: practical-10-keys
+  number: 5
+  title: "Ключі й зовнішні ключі. Зв'язки між таблицями"
+  grade: 10
+  type: file
+  url: /files/practical-10-keys.pdf
+  note: "PDF, 8 с."
+
+- id: practical-10-create-tables
+  number: 6
+  title: "Створення таблиць"
+  grade: 10
+  type: file
+  url: /files/practical-10-create-tables.pdf
+  note: "PDF, 6 с."
+
+- id: practical-10-data-entry
+  number: 7
+  title: "Введення і редагування даних різних типів"
+  grade: 10
+  type: file
+  url: /files/practical-10-data-entry.pdf
+  note: "PDF, 4 с."
+
+# ---------- 11 клас ----------
+- id: practical-11-io
+  number: 1
+  title: "Python: середовище, змінні, введення й виведення"
+  grade: 11
+  type: file
+  url: /files/practical-11-io.pdf
+  note: "PDF, 5 с."
+  tips: [onlinegdb]
+
+- id: practical-11-branching
+  number: 2
+  title: "Python: складання програм з розгалуженнями"
+  grade: 11
+  type: file
+  url: /files/practical-11-branching.pdf
+  note: "PDF, 4 с."
+  tips: [onlinegdb]
+
+- id: practical-11-loops
+  number: 3
+  title: "Python: реалізація циклічних алгоритмів"
+  grade: 11
+  type: file
+  url: /files/practical-11-loops.pdf
+  note: "PDF, 5 с."
+  tips: [onlinegdb]
+
 - id: practical-11-modules
+  number: 4
   title: "Python: модульність, функції, бібліотеки та модулі"
   grade: 11
   type: file
   url: /files/practical-11-modules.pdf
-  note: "Практична робота, PDF"
+  note: "PDF, 7 с."
+  tips: [onlinegdb]
+
+- id: practical-11-functions
+  number: 5
+  title: "Python: задачі на функції"
+  grade: 11
+  type: file
+  url: /files/practical-11-functions.pdf
+  note: "PDF, 2 с."
+  tips: [onlinegdb]
+
+- id: practical-11-parameters
+  number: 6
+  title: "Python: передавання значень у функцію та з неї. Формальні та фактичні параметри"
+  grade: 11
+  type: file
+  url: /files/practical-11-parameters.pdf
+  note: "PDF, 6 с."
+  tips: [onlinegdb]
+
+- id: practical-11-shapes
+  number: 7
+  title: "Основні форми: точка, лінія, прямокутник, еліпс"
+  grade: 11
+  type: file
+  url: /files/practical-11-shapes.pdf
+  note: "PDF, 7 с."
+  tips: [turtle]
+
+- id: practical-11-events
+  number: 8
+  title: "Обробка подій. Інтерактивність"
+  grade: 11
+  type: file
+  url: /files/practical-11-events.pdf
+  note: "PDF, 8 с."
+  tips: [turtle]
+
+- id: practical-11-readable-code
+  number: 9
+  title: "Правила написання читабельного коду. Коментарі"
+  grade: 11
+  type: file
+  url: /files/practical-11-readable-code.pdf
+  note: "PDF, 5 с."
+  tips: [turtle]

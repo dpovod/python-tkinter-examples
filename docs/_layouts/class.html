@@ -119,16 +119,12 @@ layout: default
 
   {%- assign practicals = site.data.practicals | where: "grade", page.grade -%}
   {%- if practicals.size > 0 -%}
-  <div class="card class-group">
+  <div class="card class-group practical-group" id="practical">
     <div class="class-group__header">
       <h2>Практичні роботи</h2>
     </div>
-    <div class="class-group__resources">
-      {%- for p in practicals -%}
-        {%- include resource-card.html resource=p -%}
-      {%- endfor -%}
-    </div>
-    <p><a href="{{ '/practical/' | relative_url }}">Усі практичні роботи</a></p>
+    {%- include practicals-grade.html grade=page.grade -%}
+    <p><a href="{{ '/practical/' | relative_url }}">Практичні роботи всіх класів</a></p>
   </div>
   {%- endif -%}
 
