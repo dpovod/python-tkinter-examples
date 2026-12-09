@@ -93,16 +93,16 @@
   grades: [7, 11]
   extra: [11]
 
-- id: vector-marks
-  title: "Inkscape: мітки для карти"
-  url: /vector/marks.html
+- id: vector-emoji
+  title: "Inkscape: емодзі та персонажі"
+  url: /vector/emoji.html
   subject: graphics
   grades: [7, 11]
   extra: [11]
 
-- id: vector-emoji
-  title: "Inkscape: емодзі та персонажі"
-  url: /vector/emoji.html
+- id: vector-marks
+  title: "Inkscape: мітки для карти"
+  url: /vector/marks.html
   subject: graphics
   grades: [7, 11]
   extra: [11]
