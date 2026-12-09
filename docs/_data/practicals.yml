@@ -1,4 +1,5 @@
-# Практичні роботи (PDF), експортовані з Claude Docs.
+# Практичні роботи: PDF, експортовані з Claude Docs; роботи, де таблицю
+# копіюють в Excel, — у форматі Word (.docx), щоб таблиця вставлялася коректно.
 # Порядок і номери — як їх видавали учням у Google Classroom; паралелі одного
 # класу виконують ті самі роботи.
 # Поля:
@@ -6,9 +7,8 @@
 #   number  — номер практичної в межах класу (ПР №N);
 #   title   — назва без «Практична робота» і без класу;
 #   grade   — клас (число);
-#   type    — file (PDF відкривається в новій вкладці);
+#   type    — file (PDF відкривається в новій вкладці, .docx завантажується);
 #   url     — шлях від кореня сайту; TODO — файл ще не додано (рядок без посилання);
-#   docx    — необов'язково: Word-версія (для робіт, де таблицю копіюють в Excel);
 #   note    — підпис під назвою;
 #   tips    — id порад із _data/practical_tips.yml.
 
@@ -18,8 +18,8 @@
   title: "Електронні таблиці: математичні, статистичні та фінансові функції"
   grade: 8
   type: file
-  url: /files/practical-8-excel-functions.pdf
-  note: "PDF, 8 с."
+  url: /files/practical-8-excel-functions.docx
+  note: "Word (.docx)"
   tips: [google-sheets]
 
 - id: practical-8-excel-logical
@@ -27,8 +27,8 @@
   title: "Опрацювання табличних даних з використанням логічних функцій"
   grade: 8
   type: file
-  url: /files/practical-8-excel-logical.pdf
-  note: "PDF, 5 с."
+  url: /files/practical-8-excel-logical.docx
+  note: "Word (.docx)"
   tips: [google-sheets]
 
 # ---------- 9 клас ----------
@@ -37,8 +37,8 @@
   title: "Електронні таблиці: математичні, статистичні та логічні функції"
   grade: 9
   type: file
-  url: /files/practical-9-excel-functions.pdf
-  note: "PDF, 9 с."
+  url: /files/practical-9-excel-functions.docx
+  note: "Word (.docx)"
   tips: [google-sheets]
 
 - id: practical-9-python-linear
@@ -83,9 +83,8 @@
   title: "Візуалізація ряду даних і лінії тренду"
   grade: 10
   type: file
-  url: /files/practical-10-data-series.pdf
-  docx: /files/practical-10-data-series.docx
-  note: "PDF, 2 с."
+  url: /files/practical-10-data-series.docx
+  note: "Word (.docx)"
   tips: [google-sheets]
 
 - id: practical-10-infographics

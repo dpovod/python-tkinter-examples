@@ -1528,32 +1528,6 @@ a.practical-row:hover {
   margin: 0;
 }
 
-.practical-item {
-  display: flex;
-  gap: 8px;
-}
-
-.practical-item > .practical-row {
-  flex: 1;
-  min-width: 0;
-}
-
-.practical-docx {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 64px;
-  padding: 8px 10px;
-  border-radius: var(--radius-row);
-  background: #E9F1FF;
+.practical-row__icon--word {
   color: #1E4FBF;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.practical-docx:hover {
-  background: #D9E6FF;
 }

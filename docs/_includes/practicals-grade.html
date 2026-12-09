@@ -1,6 +1,6 @@
 {%- comment -%}
   Нумерований список практичних робіт одного класу + «Поради до виконання».
-  Якщо в записі є docx — поруч із PDF з'являється кнопка «Word».
+  PDF відкривається в новій вкладці; .docx завантажується (атрибут download).
   Дані: _data/practicals.yml і _data/practical_tips.yml. Usage:
   {% include practicals-grade.html grade=9 %}
 {%- endcomment -%}
@@ -8,29 +8,24 @@
 {%- if items.size > 0 -%}
 <ol class="practical-list">
   {%- for p in items -%}
-  <li class="practical-item">
+  <li>
+    {%- assign is_docx = false -%}
+    {%- if p.url contains ".docx" -%}{%- assign is_docx = true -%}{%- endif -%}
     {%- if p.url and p.url != "TODO" -%}
-    <a class="practical-row" href="{{ p.url | relative_url }}" target="_blank" rel="noopener">
+    <a class="practical-row" href="{{ p.url | relative_url }}"{% if is_docx %} download{% else %} target="_blank" rel="noopener"{% endif %}>
     {%- else -%}
     <div class="practical-row practical-row--pending">
     {%- endif -%}
       <span class="practical-row__num" aria-hidden="true"><span>ПР</span>{{ p.number }}</span>
       <span class="practical-row__text">
-        <span class="practical-row__title"><span class="visually-hidden">Практична робота №{{ p.number }}. </span>{{ p.title }}{% if p.url and p.url != "TODO" %}<span class="visually-hidden"> (PDF, відкриється в новій вкладці)</span>{% endif %}</span>
+        <span class="practical-row__title"><span class="visually-hidden">Практична робота №{{ p.number }}. </span>{{ p.title }}{% if p.url and p.url != "TODO" %}<span class="visually-hidden">{% if is_docx %} (файл Word, завантажиться){% else %} (PDF, відкриється в новій вкладці){% endif %}</span>{% endif %}</span>
         {%- if p.note %}<span class="practical-row__note">{{ p.note }}</span>{% endif %}
       </span>
-      {%- if p.url and p.url != "TODO" %}<span class="practical-row__icon">{% include icon.html name="file-download" dim=20 %}</span>{% endif %}
+      {%- if p.url and p.url != "TODO" %}<span class="practical-row__icon{% if is_docx %} practical-row__icon--word{% endif %}">{% include icon.html name="file-download" dim=20 %}</span>{% endif %}
     {%- if p.url and p.url != "TODO" -%}
     </a>
     {%- else -%}
     </div>
-    {%- endif -%}
-    {%- if p.docx -%}
-    <a class="practical-docx" href="{{ p.docx | relative_url }}" download>
-      {%- include icon.html name="file-download" dim=18 -%}
-      <span aria-hidden="true">Word</span>
-      <span class="visually-hidden">Практична робота №{{ p.number }} у форматі Word (DOCX), щоб скопіювати таблицю</span>
-    </a>
     {%- endif -%}
   </li>
   {%- endfor -%}
@@ -55,7 +50,7 @@
     <div class="practical-tip">
       <p class="practical-tip__scope">Для ПР №&nbsp;{% include grade-range.html grades=nums bare=true %}</p>
       <h4 class="practical-tip__title">{{ tip.title }}</h4>
-      {{ tip.text | markdownify }}
+      {{ tip.text | markdownify | replace: '<a href=', '<a target="_blank" rel="noopener" href=' | replace: '</a>', '<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>' }}
     </div>
     {%- endif -%}
   {%- endfor -%}
