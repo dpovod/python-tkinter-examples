@@ -299,8 +299,9 @@
         });
         var fl = db.exec('PRAGMA foreign_key_list(' + quoteIdent(name) + ')');
         if (fl.length) fl[0].values.forEach(function (v) {
-          t.fks.push({ table: v[2], from: v[3], to: v[4] });
+          t.fks.push({ id: v[0], table: v[2], from: v[3], to: v[4] });
         });
+        markUniqueFks(t);
       } catch (e) { /* пошкоджена таблиця: показуємо як є */ }
       out.push(t);
     });
@@ -314,6 +315,24 @@
       });
     });
     return out;
+  }
+  // Зв'язок 1 : 1 — якщо значення зовнішнього ключа не повторюються: серед його полів є весь первинний ключ
+  // або всі поля UNIQUE. Складений ключ (кілька рядків з одним id) перевіряємо цілком, а не за окремими полями.
+  function markUniqueFks(t) {
+    if (!t.fks.length) return;
+    var keys = [t.cols.filter(function (c) { return c.pk; }).map(function (c) { return c.name; })];
+    var il = db.exec('PRAGMA index_list(' + quoteIdent(t.name) + ')');
+    if (il.length) il[0].values.forEach(function (v) {
+      if (!v[2] || v[4]) return; // не унікальний або частковий (з WHERE)
+      var ii = db.exec('PRAGMA index_info(' + quoteIdent(v[1]) + ')');
+      if (ii.length) keys.push(ii[0].values.map(function (r) { return r[2]; }));
+    });
+    t.fks.forEach(function (fk) {
+      var from = t.fks.filter(function (f) { return f.id === fk.id; }).map(function (f) { return f.from; });
+      fk.unique = keys.some(function (key) {
+        return key.length > 0 && key.every(function (col) { return from.indexOf(col) !== -1; });
+      });
+    });
   }
   function findTable(list, name) {
     for (var i = 0; i < list.length; i++) if (list[i].name.toLowerCase() === String(name).toLowerCase()) return list[i];
@@ -1464,7 +1483,7 @@
           g.appendChild(svgEl('path', { d: path, 'class': 'ln-vis' }));
           g.appendChild(svgEl('path', { d: path, 'class': 'ln-hit' }));
           var many = svgEl('text', { x: x1 + d1 * 12, y: A.top - 6, 'class': 'ln-m', 'text-anchor': 'middle' });
-          many.textContent = '∞';
+          many.textContent = fk.unique ? '1' : '∞';
           var one = svgEl('text', { x: x2 + d2 * 12, y: B.top - 6, 'class': 'ln-m', 'text-anchor': 'middle' });
           one.textContent = '1';
           g.appendChild(many);
