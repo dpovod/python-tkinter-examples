@@ -3,7 +3,7 @@
   <!-- Зелене коло й три чорні вигнуті смуги, що звужуються донизу -->
   <rect width="480" height="360" fill="#FFFFFF"/>
   <g id="art" stroke-linecap="round" stroke-linejoin="round">
-    <circle id="disc" cx="240" cy="180" r="130" fill="#1DB954" stroke="#23222B" stroke-width="6"/>
+    <circle id="disc" cx="240" cy="180" r="130" fill="#1DB954"/>
     <g id="waves" fill="none" stroke="#23222B">
       <path d="M152 138 Q248 108 338 150" stroke-width="28"/>
       <path d="M164 190 Q248 166 324 198" stroke-width="22"/>
