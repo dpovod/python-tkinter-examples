@@ -1341,13 +1341,45 @@
   // ---------- Схема зв'язків між таблицями ----------
 
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var CARD_W = 210, GAP_X = 90, GAP_Y = 36, DG_PAD = 24;
+  var CARD_W = 210, GAP_X = 90, GAP_Y = 36, DG_PAD = 24, LN_STUB = 22;
 
   function openSchema() {
     if (!el.sdlg.open) el.sdlg.showModal();
     renderSchema();
   }
   function closeSchema() { if (el.sdlg.open) el.sdlg.close(); }
+
+  // Шлях лінії між рядками A (FK) і B (PK). Біля картки лінія йде рівно: над цим відрізком стоїть 1 або ∞.
+  // A, B: left, right — краї картки, y1, y2 — її верх і низ, top — середина рядка; self — зв'язок таблиці з собою
+  function linkGeometry(A, B, self) {
+    var toRight = B.left - A.right, toLeft = A.left - B.right;
+    var gap = Math.max(toRight, toLeft);
+    var apart = A.y2 <= B.y1 || B.y2 <= A.y1;   // одна картка повністю нижче за іншу
+    var x1, x2, d1, d2, s1, s2, k;
+    if (!self && gap > 0 && (gap >= 2 * LN_STUB + 16 || !apart)) {
+      // картки поруч: лінія йде між ними
+      var stub = Math.min(LN_STUB, gap * 0.3);
+      d1 = toRight >= toLeft ? 1 : -1;
+      d2 = -d1;
+      x1 = d1 > 0 ? A.right : A.left;
+      x2 = d1 > 0 ? B.left : B.right;
+      s1 = x1 + d1 * stub;
+      s2 = x2 + d2 * stub;
+      k = Math.abs(s2 - s1) / 2;
+    } else {
+      // картки одна під одною: дуга праворуч, бо ліворуч вона вийшла б за рамку
+      d1 = d2 = 1;
+      x1 = A.right;
+      x2 = B.right;
+      s1 = s2 = Math.max(x1, x2) + LN_STUB;
+      k = DG_PAD;
+    }
+    return {
+      x1: x1, x2: x2, d1: d1, d2: d2,
+      path: 'M' + x1 + ' ' + A.top + ' H' + s1 +
+        ' C' + (s1 + d1 * k) + ' ' + A.top + ' ' + (s2 + d2 * k) + ' ' + B.top + ' ' + s2 + ' ' + B.top + ' H' + x2
+    };
+  }
 
   // Малює діаграму у вікні схеми (вікно вже відкрите, тому розміри карток відомі)
   function renderSchema() {
@@ -1458,7 +1490,11 @@
       sizer.style.height = (canvas._h * ui.dgScale) + 'px';
     }
     function side(cd, rowEl) {
-      return { top: cd.el.offsetTop + rowEl.offsetTop + rowEl.offsetHeight / 2, left: cd.el.offsetLeft, right: cd.el.offsetLeft + CARD_W };
+      return {
+        top: cd.el.offsetTop + rowEl.offsetTop + rowEl.offsetHeight / 2,
+        left: cd.el.offsetLeft, right: cd.el.offsetLeft + CARD_W,
+        y1: cd.el.offsetTop, y2: cd.el.offsetTop + cd.el.offsetHeight
+      };
     }
     function svgEl(name, attrs) {
       var n = document.createElementNS(SVGNS, name);
@@ -1472,19 +1508,14 @@
           var a = cards[t.name], b = cards[findTable(info, fk.table) ? findTable(info, fk.table).name : ''];
           if (!b || !a.rows[fk.from] || !b.rows[fk.to]) return;
           var A = side(a, a.rows[fk.from]), B = side(b, b.rows[fk.to]);
-          var x1, x2, d1, d2, k = 40;
-          if (a === b) { x1 = A.right; x2 = B.right; d1 = d2 = 1; }
-          else if (A.right + 20 <= B.left) { x1 = A.right; x2 = B.left; d1 = 1; d2 = -1; k = Math.max(40, (x2 - x1) / 2); }
-          else if (B.right + 20 <= A.left) { x1 = A.left; x2 = B.right; d1 = -1; d2 = 1; k = Math.max(40, (x1 - x2) / 2); }
-          else { x1 = A.left; x2 = B.left; d1 = d2 = -1; }
-          var path = 'M' + x1 + ' ' + A.top + ' C' + (x1 + d1 * k) + ' ' + A.top + ' ' + (x2 + d2 * k) + ' ' + B.top + ' ' + x2 + ' ' + B.top;
+          var ln = linkGeometry(A, B, a === b);
           var label = t.name + '.' + fk.from + ' → ' + b.t.name + '.' + fk.to;
           var g = svgEl('g', { 'class': 'sbx-dg-link', tabindex: '0', role: 'img', 'aria-label': 'Зв\'язок ' + label });
-          g.appendChild(svgEl('path', { d: path, 'class': 'ln-vis' }));
-          g.appendChild(svgEl('path', { d: path, 'class': 'ln-hit' }));
-          var many = svgEl('text', { x: x1 + d1 * 12, y: A.top - 6, 'class': 'ln-m', 'text-anchor': 'middle' });
+          g.appendChild(svgEl('path', { d: ln.path, 'class': 'ln-vis' }));
+          g.appendChild(svgEl('path', { d: ln.path, 'class': 'ln-hit' }));
+          var many = svgEl('text', { x: ln.x1 + ln.d1 * 12, y: A.top - 7, 'class': 'ln-m', 'text-anchor': 'middle' });
           many.textContent = fk.unique ? '1' : '∞';
-          var one = svgEl('text', { x: x2 + d2 * 12, y: B.top - 6, 'class': 'ln-m', 'text-anchor': 'middle' });
+          var one = svgEl('text', { x: ln.x2 + ln.d2 * 12, y: B.top - 7, 'class': 'ln-m', 'text-anchor': 'middle' });
           one.textContent = '1';
           g.appendChild(many);
           g.appendChild(one);
@@ -1498,7 +1529,7 @@
               tip.style.left = ((e.clientX - p.left) / ui.dgScale + 12) + 'px';
               tip.style.top = ((e.clientY - p.top) / ui.dgScale + 12) + 'px';
             } else {
-              tip.style.left = ((x1 + x2) / 2) + 'px';
+              tip.style.left = ((ln.x1 + ln.x2) / 2) + 'px';
               tip.style.top = ((A.top + B.top) / 2) + 'px';
             }
           }

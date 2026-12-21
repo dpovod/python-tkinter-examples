@@ -534,9 +534,9 @@ html.sbx-scroll-lock, html.sbx-scroll-lock body { overflow: hidden; overscroll-b
 .sbx-dg-link .ln-vis { fill: none; stroke: var(--text-2); stroke-width: 2; }
 .sbx-dg-link .ln-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; }
 .sbx-dg-link.hl .ln-vis { stroke: var(--sbx-err); stroke-width: 3; }
-.sbx-dg-link:focus-visible { outline: none; }
+.sbx-dg-link:focus { outline: none; }   /* фокус показує сама лінія; рамка ховалася б за картками */
 .sbx-dg-link:focus-visible .ln-vis { stroke: var(--sbx-err); stroke-width: 4; }
-.sbx-dg-link .ln-m { font: 700 14px var(--font-mono); fill: var(--text); }
+.sbx-dg-link .ln-m { font: 700 14px var(--font-mono); fill: var(--text); paint-order: stroke; stroke: var(--row); stroke-width: 4px; stroke-linejoin: round; }
 .sbx-dg-tip {
   position: absolute;
   z-index: 5;
