@@ -24,6 +24,7 @@ for name in \
   object-group \
   object-ungroup \
   draw-path \
+  draw-text \
   object-rotate-right \
   object-flip-horizontal
 do
