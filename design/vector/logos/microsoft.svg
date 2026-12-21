@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <!-- Контур із Simple Icons 12.4.0 (CC0), колір бренду. -->
+  <rect width="480" height="360" fill="#FFFFFF"/>
+  <g id="art" stroke="none" transform="translate(90 30) scale(12.5)">
+    <path fill="#F25022" d="M 0.0,0.0 L 0.0,11.408 L 11.408,11.408 L 11.408,0.0 L 0.0,0.0"/>
+    <path fill="#7FBA00" d="M 12.594,0.0 L 12.594,11.408 L 24.0,11.408 L 24.0,0.0 L 12.594,0.0"/>
+    <path fill="#00A4EF" d="M 0.0,12.594 L 0.0,24.0 L 11.408,24.0 L 11.408,12.594 L 0.0,12.594"/>
+    <path fill="#FFB900" d="M 12.594,12.594 L 12.594,24.0 L 24.0,24.0 L 24.0,12.594 L 12.594,12.594"/>
+  </g>
+</svg>
