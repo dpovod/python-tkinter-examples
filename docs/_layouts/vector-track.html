@@ -42,6 +42,10 @@ layout: default
   {%- endfor -%}
   </div>
 
+  {%- if track.note %}
+  <p class="vtrack-note">{{ track.note }}</p>
+  {%- endif %}
+
   <p class="vtrack-back"><a href="{{ '/vector.html' | relative_url }}">До розділу «Векторна графіка»</a></p>
 
   {% include lesson-nav.html %}
