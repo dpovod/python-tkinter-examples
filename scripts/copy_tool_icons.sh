@@ -25,6 +25,7 @@ for name in \
   object-ungroup \
   draw-path \
   draw-text \
+  color-gradient \
   object-rotate-right \
   object-flip-horizontal
 do
